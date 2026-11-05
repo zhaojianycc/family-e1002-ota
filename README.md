@@ -1,11 +1,11 @@
 # Family E1002 OTA
 
-Current public application: **v1.3.0**, release sequence **1003000**.
+Current public application: **v1.4.0**, sequence **1004000**.
 
-Anonymous signed application distribution. No household names, schedules, access tokens or signing private keys are published here. Existing device Wi-Fi and rules survive OTA. Dual 2MB application layout required; do not flash factory images over user configuration.
+Anonymous signed applications only. No private household names, school schedules, action titles, credentials, flash backups or signing private keys are published here. Existing device Wi-Fi, private-rule token and rules survive OTA. Dual-2MB layout required; never overwrite user configuration with factory images.
 
-v1.3.0 adds opt-in private rule synchronization. Configure a repository-scoped fine-grained Contents read-only token once through local management. The public firmware contains no credentials. Private rule packets are independently signed, revisioned and validated before atomic file replacement; failures retain prior rules, unchanged content avoids rewriting, local manual edits pause synchronization. Daily retrieval shares the existing 00:05 wake window. Private household data is published separately to a dedicated PRIVATE repository, never this repository.
+v1.4.0 adds an optional compact current-action strip in existing space above the footer, retaining school, three activity-row, battery, date and footer coordinates. Optional private rules may specify up to one current action per child. No configured actions retains the old layout. History stays in private project documents. No extra daily wake-ups.
 
-GitHub API is the primary OTA endpoint, with raw manifest fallback. Complete image size/SHA256, RSA signature, model/layout and increasing sequence are checked; bounded HTTP Range resume supports interrupted transfers.
+Private-rule synchronization remains opt-in using a repository-scoped read-only token configured through local management. Signed rule packets declare their minimum firmware version; older firmware keeps prior compatible rules. Signed downloads are revisioned, size-limited and schema/glyph validated; failures retain old content. Local manual edits pause automatic synchronization. Daily checks use the 00:05 wake window.
 
-v1.3.0 build, ten offline protocol/signature/publishing tests and thirteen previews passed. Distribution TLS, signature and image hash were verified. Private endpoint anonymous access was denied and office authenticated read-back verified. Home installation and device token synchronization remain pending user setup. Previous v1.2.4 hardware testing confirmed OTA resume, app1 boot and TIMER deep-sleep wake. Automatic failure rollback, sleep current and endurance remain unverified.
+Build, compatibility/layout-preservation checks, ten synchronization tests and eighteen renderer previews passed. Public image download/TLS/signature/SHA256 verified; new-strip text has no overlap or truncation in tested scenes. Device installation and visual confirmation of this version remain pending. Earlier v1.2.4 hardware testing verified OTA resume and TIMER wake. Automatic firmware failure rollback, sleep current and endurance remain unverified.
