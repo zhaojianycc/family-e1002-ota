@@ -1,11 +1,11 @@
 # Family E1002 OTA
 
-Current public application: **v1.4.0**, sequence **1004000**.
+Current public application: **v1.4.1**, sequence **1004001**.
 
-Anonymous signed applications only. No private household names, school schedules, action titles, credentials, flash backups or signing private keys are published here. Existing device Wi-Fi, private-rule token and rules survive OTA. Dual-2MB layout required; never overwrite user configuration with factory images.
+Anonymous signed applications only. No private household rules, names, action titles, credentials, flash backups or signing keys are published here. Existing Wi-Fi, token and rules survive OTA. Dual-2MB layout required; do not overwrite configuration with factory images.
 
-v1.4.0 adds an optional compact current-action strip in existing space above the footer, retaining school, three activity-row, battery, date and footer coordinates. Optional private rules may specify up to one current action per child. No configured actions retains the old layout. History stays in private project documents. No extra daily wake-ups.
+v1.4.1 splits the lower area at approximately two-thirds width: activities and their child names stay left of the vertical divider, while current actions use the right column with separate heading, name and wrapped title. School/date/battery/footer coordinates remain unchanged. This is a layout-only update; the current private rule revision and content are unchanged. There are no additional daily wake-ups or refresh cycles.
 
-Private-rule synchronization remains opt-in using a repository-scoped read-only token configured through local management. Signed rule packets declare their minimum firmware version; older firmware keeps prior compatible rules. Signed downloads are revisioned, size-limited and schema/glyph validated; failures retain old content. Local manual edits pause automatic synchronization. Daily checks use the 00:05 wake window.
+Signed private rules are independently revisioned, size/schema/glyph validated and fetched using a separately provisioned repository-scoped read-only token. Failed checks retain old rules. Local manual edits pause cloud synchronization. Checks share the existing 00:05 wake window. Optional current-action data requires firmware v1.4.0 or later.
 
-Build, compatibility/layout-preservation checks, ten synchronization tests and eighteen renderer previews passed. Public image download/TLS/signature/SHA256 verified; new-strip text has no overlap or truncation in tested scenes. Device installation and visual confirmation of this version remain pending. Earlier v1.2.4 hardware testing verified OTA resume and TIMER wake. Automatic firmware failure rollback, sleep current and endurance remain unverified.
+Build, ten synchronization tests and nineteen renderer scenarios passed, including column boundaries, text collision, long titles, two children and overflow. Upper/footer commands match the v1.4.0 archive. Distribution TLS, signature and complete image SHA256 verified. Home installation and visual confirmation remain pending. Earlier hardware testing verified OTA resume and TIMER wake; automatic firmware failure rollback, sleep current and endurance remain unverified.
